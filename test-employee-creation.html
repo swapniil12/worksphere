@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Employee Creation</title>
+</head>
+<body>
+    <h1>Test Employee Creation API</h1>
+    <button onclick="testCreateEmployee()">Create Test Employee</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testCreateEmployee() {
+            const resultEl = document.getElementById('result');
+            resultEl.textContent = 'Testing...';
+
+            // Get token from localStorage (make sure you're logged in as HR first)
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                resultEl.textContent = 'Error: No token found. Please login as HR first.';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:5000/api/hr/employees/create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        companyName: 'WorkSphere Inc',
+                        companyCode: 'WS',
+                        firstName: 'Test',
+                        lastName: 'Employee',
+                        email: 'test' + Date.now() + '@example.com',
+                        phone: '1234567890',
+                        role: 'Employee',
+                        department: 'IT',
+                        jobTitle: 'Developer',
+                        manager: 'John Doe',
+                        location: 'Remote',
+                        dateOfJoining: '2026-01-03'
+                    })
+                });
+
+                const data = await response.json();
+                resultEl.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultEl.textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
